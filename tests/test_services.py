@@ -68,6 +68,33 @@ async def test_add_bonus_time(
     assert len(mock_nintendo_device.add_extra_time.mock_calls) == 1
 
 
+async def test_add_bonus_time_as_admin(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    hass_admin_user: MockUser,
+    mock_config_entry: MockConfigEntry,
+    mock_nintendo_client: AsyncMock,
+    mock_nintendo_device: AsyncMock,
+) -> None:
+    """Test an administrator can still add bonus time."""
+    await setup_integration(hass, mock_config_entry)
+    device_entry = device_registry.async_get_device_by_identifier(
+        (DOMAIN, "testdevid"), mock_config_entry.entry_id
+    )
+    assert device_entry
+    await hass.services.async_call(
+        DOMAIN,
+        NintendoParentalService.ADD_BONUS_TIME,
+        {
+            CommonServiceArgument.DEVICE_ID: device_entry.id,
+            NintendoParentalServiceArgument.BONUS_TIME: 15,
+        },
+        blocking=True,
+        context=Context(user_id=hass_admin_user.id),
+    )
+    assert len(mock_nintendo_device.add_extra_time.mock_calls) == 1
+
+
 @pytest.mark.usefixtures("mock_nintendo_client")
 async def test_add_bonus_time_selector_matches_schema(
     hass: HomeAssistant,
@@ -337,6 +364,13 @@ async def test_update_pin_code(
 @pytest.mark.parametrize(
     ("service", "payload", "func"),
     [
+        (
+            NintendoParentalService.ADD_BONUS_TIME,
+            {
+                NintendoParentalServiceArgument.BONUS_TIME: 15,
+            },
+            "add_extra_time",
+        ),
         (
             NintendoParentalService.SET_APP_ALLOWED,
             {

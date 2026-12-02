@@ -113,7 +113,8 @@ found" until it has about a month of data) gets its per-player entities too.
 Core's `add_bonus_time` accepts 5 to 30 minutes, and its UI selector offered
 -1 to 1440, so most values failed. This copy accepts **5 to 60 minutes, or -1
 for unlimited playing time for the rest of the day**, which is what Nintendo's
-app offers. Nintendo refuses more than 60 minutes in one request.
+app offers. Like the actions that change settings, it is for administrators
+only (automations and integrations, which call without a user, still can). Nintendo refuses more than 60 minutes in one request.
 
 ```yaml
 action: nintendo_parental_controls.add_bonus_time
