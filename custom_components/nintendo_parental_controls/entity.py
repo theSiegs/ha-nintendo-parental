@@ -72,10 +72,13 @@ class NintendoDevice(CoordinatorEntity[NintendoUpdateCoordinator]):
             identifiers={(DOMAIN, device.device_id)},
             manufacturer="Nintendo",
             name=device.name,
-            sw_version=device.extra["firmwareVersion"]["displayedVersion"],
+            # Nintendo's v3 device API (pynintendoparental 2.7.2) may leave these out.
+            sw_version=(device.extra.get("firmwareVersion") or {}).get(
+                "displayedVersion"
+            ),
             model=device.model,
             model_id=device.generation,
-            serial_number=device.extra["serialNumber"],
+            serial_number=device.extra.get("serialNumber"),
         )
 
     @property

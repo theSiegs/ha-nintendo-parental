@@ -37,7 +37,7 @@ If you have not set up the integration yet, add it from
 built-in integration.
 
 Runs on Home Assistant 2026.11 and later (a small fallback in `compat.py`
-covers what core `dev` uses from 2026.12). Libraries: `pynintendoparental==2.7.0`
+covers what core `dev` uses from 2026.12). Libraries: `pynintendoparental==2.7.2`
 (core still pins 2.6.2) and `pynintendoauth==1.0.3`.
 
 ## Changes from core
