@@ -8,8 +8,9 @@ plus inferred "playing" sensors.
 
 ## Status
 
-Maintained for the author's own Home Assistant. Others are welcome to use it,
-but it follows that install's needs and there are no versioned releases.
+Personal stopgap for the author's own Home Assistant, not intended for general
+use. If you install it to get past core#198182, remove it once a core release
+has the fix.
 
 The code is core's integration from Home Assistant `dev` (2026-11-15), under
 the same domain, with changes on top. Changes that suit core are offered
