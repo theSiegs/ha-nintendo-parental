@@ -2,15 +2,14 @@
 
 A HACS custom integration that replaces Home Assistant's built-in
 [Nintendo Switch parental controls](https://www.home-assistant.io/integrations/nintendo_parental_controls/)
-integration with a patched copy of it. It is for people who already use that
-integration and want fixes and features that are not in a core release yet,
-plus inferred "playing" sensors.
+integration with a patched copy of it: fixes and features that are not in a
+Home Assistant release yet, plus inferred "playing" sensors.
 
 ## Status
 
 Personal stopgap for the author's own Home Assistant, not intended for general
-use. If you install it to get past core#198182, remove it once a core release
-has the fix.
+use. If you install it anyway, remove it once a Home Assistant release includes
+these fixes.
 
 The code is core's integration from Home Assistant `dev` (2026-11-15), under
 the same domain, with changes on top. Changes that suit core are offered
@@ -58,15 +57,30 @@ Everything core's integration does still works. On top of that:
 
 | Change | In core? |
 | --- | --- |
+| Setup works with Nintendo's v3 device data: firmware version and serial number are read only if present (v3 no longer sends the firmware version) | Merged into core `dev`, not in a release yet |
+| Entities go unavailable when their console fails to update | Merged into core `dev`, not in a release yet |
+| `cancel_bonus_time` action | Merged into core `dev`, not in a release yet |
+| `add_bonus_time` for administrators only | Merged into core `dev`, not in a release yet |
+| Consoles and players that appear after setup get entities without a reload | Pull request open |
+| Reauthentication when Nintendo rejects the login at runtime | Pull request open |
+| `add_bonus_time`: 5 to 60 minutes, or -1 for unlimited | Pull request open |
+| `list_applications` and `set_app_allowed` actions (allow list) | Not proposed yet |
+| Monthly summary fetched once a day instead of on every poll | Not proposed yet |
 | Inferred "playing" binary sensors per console and per player | No, this repository only |
-| Entities go unavailable when their console fails to update | Not yet |
-| Reauthentication when Nintendo rejects the login at runtime | Not yet |
-| "Last synced" diagnostic sensor | Merged into core `dev` (release not confirmed here) |
-| Consoles and players that appear after setup get entities without a reload | Not yet |
-| `add_bonus_time`: 5 to 60 minutes, or -1 for unlimited; administrators only | Not yet |
-| `cancel_bonus_time` action | Not yet |
-| `list_applications` and `set_app_allowed` actions (allow list) | Not yet |
-| Monthly summary fetched once a day instead of on every poll | Not yet |
+
+Already in a Home Assistant release, so no longer a difference: the "Last
+synced" diagnostic sensor, the `add_bonus_time` selector range fix, a clear
+error when Nintendo refuses a bonus-time grant, and pynintendoparental 2.7.2
+(Nintendo's v3 device API, in 2026.12.3).
+
+### Nintendo's v3 device API
+
+Nintendo moved its device endpoints to v3 in December 2026.
+pynintendoparental 2.7.2 uses them. The v3 device data no longer contains the
+console's firmware version, so the device page shows no firmware version; the
+serial number is still shown. Core 2026.12.3 has the new library but still
+fails to set up, because it expects the firmware version; this copy reads both
+fields only if present.
 
 ### Playing sensors
 
