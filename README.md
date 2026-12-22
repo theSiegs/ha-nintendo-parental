@@ -35,7 +35,7 @@ Because the domain is the same (`nintendo_parental_controls`):
 - Home Assistant 2026.11 or later (`compat.py` covers what core `dev` uses
   from 2026.12).
 - A Nintendo Account with Nintendo Switch Parental Controls set up.
-- Libraries, installed by Home Assistant: `pynintendoparental==2.7.1`,
+- Libraries, installed by Home Assistant: `pynintendoparental==2.7.2`,
   `pynintendoauth==1.0.3`.
 
 ## Installation and updates

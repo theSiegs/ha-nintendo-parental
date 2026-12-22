@@ -15,6 +15,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from . import setup_integration
+from .const import PLAYER_ENTITY_ID
 
 
 def _player(player_id: str, nickname: str) -> Player:
@@ -140,3 +141,23 @@ async def test_new_device_adds_entities(
     state = hass.states.get("sensor.second_switch_alex_used_screen_time")
     assert state
     assert state.state == "0"
+
+
+async def test_device_without_firmware_details(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_nintendo_client: AsyncMock,
+    mock_nintendo_device: AsyncMock,
+    device_registry: dr.DeviceRegistry,
+) -> None:
+    """Test setup works when the v3 device API leaves out firmware and serial."""
+    mock_nintendo_device.extra = {"platformGeneration": "P00"}
+    await setup_integration(hass, mock_config_entry)
+
+    device = device_registry.async_get_device_by_identifier(
+        (DOMAIN, "testdevid"), mock_config_entry.entry_id
+    )
+    assert device
+    assert device.sw_version is None
+    assert device.serial_number is None
+    assert hass.states.get(PLAYER_ENTITY_ID)
