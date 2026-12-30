@@ -62,8 +62,8 @@ Everything core's integration does still works. On top of that:
 | `cancel_bonus_time` action | Merged into core `dev`, not in a release yet |
 | `add_bonus_time` for administrators only | Merged into core `dev`, not in a release yet |
 | Consoles and players that appear after setup get entities without a reload | Pull request open |
-| Reauthentication when Nintendo rejects the login at runtime | Pull request open |
-| `add_bonus_time`: 5 to 60 minutes, or -1 for unlimited | Pull request open |
+| Reauthentication when Nintendo rejects the login at runtime | Merged into core `dev`, not in a release yet |
+| `add_bonus_time`: 5 to 60 minutes, or -1 for unlimited | Merged into core `dev`, not in a release yet |
 | `list_applications` and `set_app_allowed` actions (allow list) | Not proposed yet |
 | Monthly summary fetched once a day instead of on every poll | Not proposed yet |
 | Inferred "playing" binary sensors per console and per player | No, this repository only |
